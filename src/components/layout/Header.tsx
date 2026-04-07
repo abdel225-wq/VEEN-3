@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X, ChevronDown, ChevronRight, ShoppingBag, GraduationCap, Building2, Heart, Sparkles, Sun, Moon } from "lucide-react";
 import {
@@ -28,15 +28,42 @@ const navigation = [
   { name: "Contact", href: "/contact" },
 ];
 
-// Logo Component
-function FlagLogo({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
+// Video Logo Component - autoplay met 6s pauze
+function VideoLogo({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
   const sizes = { sm: "w-10 h-10", md: "w-12 h-12", lg: "w-14 h-14" };
-  
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    let timeout: NodeJS.Timeout;
+
+    const handleEnded = () => {
+      // 6 seconden pauze na afspelen, dan opnieuw
+      timeout = setTimeout(() => {
+        video.currentTime = 0;
+        video.play().catch(() => {});
+      }, 6000);
+    };
+
+    video.addEventListener("ended", handleEnded);
+    video.play().catch(() => {});
+
+    return () => {
+      video.removeEventListener("ended", handleEnded);
+      if (timeout) clearTimeout(timeout);
+    };
+  }, []);
+
   return (
-    <div className={`${sizes[size]} relative flex-shrink-0`}>
-      <img 
-        src="/images/logo.png" 
-        alt="VeenMediq Logo" 
+    <div className={`${sizes[size]} relative flex-shrink-0 overflow-hidden rounded-lg`}>
+      <video
+        ref={videoRef}
+        src="/logo-animation.mp4"
+        autoPlay
+        muted
+        playsInline
         className="w-full h-full object-contain"
       />
     </div>
@@ -128,7 +155,7 @@ export function Header() {
 
             {/* Logo */}
             <Link href="/" className="flex-shrink-0 flex items-center gap-3">
-              <FlagLogo />
+              <VideoLogo />
               <div className="hidden sm:block">
                 <TextLogo />
               </div>
@@ -199,7 +226,7 @@ export function Header() {
             {/* Header */}
             <div className="flex items-center justify-between p-4 border-b border-gray-200 dark:border-slate-700">
               <div className="flex items-center gap-3">
-                <FlagLogo size="sm" />
+                <VideoLogo size="sm" />
                 <TextLogo />
               </div>
               <button 

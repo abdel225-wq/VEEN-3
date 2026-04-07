@@ -24,7 +24,7 @@ const slides: Slide[] = [
   {
     id: 1,
     type: "image",
-    src: "https://images.unsplash.com/photo-1551076805-e18690c5e53b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+    src: "/images/hero-bg-1.png",
     title: "ZORG & STRATEGIE",
     subtitle: "Bouw een toekomstbestendig fundament voor uw zorginstelling met onze inzichten.",
     cta: "Ontdek meer",
@@ -36,7 +36,7 @@ const slides: Slide[] = [
   {
     id: 2,
     type: "image",
-    src: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+    src: "/images/hero-bg-2.png",
     title: "MEDISCHE INNOVATIE",
     subtitle: "Grensverleggende technieken voor de zorg van morgen.",
     cta: "Bekijk details",
@@ -47,7 +47,7 @@ const slides: Slide[] = [
   {
     id: 3,
     type: "image",
-    src: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+    src: "/images/hero-bg-3.png",
     title: "DIGITALE ZORG",
     subtitle: "eHealth platformen die patiënt en arts verbinden.",
     cta: "Ontdek eHealth",
